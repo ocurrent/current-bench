@@ -1,5 +1,6 @@
 (test
  (name test)
+ (package pipeline)
  (libraries
   alcotest
   alcotest-lwt
@@ -22,8 +23,8 @@
   rresult
   str
   timedesc
-  timedesc.tzdb.full
-  timedesc.tzlocal.unix
+  timedesc-tzdb.full
+  timedesc-tzlocal.unix
   timere-parse
   uri
   yojson)

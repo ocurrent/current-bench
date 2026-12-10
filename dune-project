@@ -20,7 +20,7 @@
  (allow_empty)
  (depends
   (ocaml
-   (>= 4.13.0))
+   (>= 4.14))
   dune
   bechamel
   bos
@@ -29,39 +29,41 @@
    (>= 1.1.0))
   cohttp-lwt-unix
   (current
-   (>= 0.6.4))
+   (>= 0.7.5))
   current_ansi
   (current_docker
-   (>= 0.6.4))
+   (>= 0.7.5))
   (current_git
-   (>= 0.6.4))
+   (>= 0.7.5))
   (current_github
-   (>= 0.6.4))
+   (>= 0.7.5))
   (current_incr
-   (>= 0.5))
+   (>= 0.6))
   (current_ocluster
-   (>= 0.2.1))
+   (>= 0.4.0))
   (current_rpc
-   (>= 0.6.4))
+   (>= 0.7.5))
   (current_slack
-   (>= 0.6.4))
+   (>= 0.7.5))
   (current_web
-   (>= 0.6.4))
+   (>= 0.7.5))
   (dockerfile
    (>= 6.3.0))
   duration
   fpath
   logs
+  (lwt
+   (>= 5.7.0))
   (mtime
    (>= 2.0.0))
   (obuilder
-   (>= 0.5.1))
+   (>= 0.7.0))
   (obuilder-spec
-   (>= 0.5.1))
+   (>= 0.7.0))
   (ocluster-api
-   (>= 0.2.1))
+   (>= 0.4.0))
   (ocluster-worker
-   (>= 0.2.1))
+   (>= 0.4.0))
   omigrate
   postgresql
   (prometheus-app
@@ -69,12 +71,10 @@
   ptime
   rresult
   (timere
-   (>= 0.5.0))
+   (>= 0.9.0))
   timere-parse
-  ; yojson.2.1.1 is bugged in a minor way.
-  ; change into a lower bound when there is a new release
   (yojson
-   (<> 2.1.1))
+   (>= 3.0.0))
   (alcotest :with-test)
   (alcotest-lwt
    (and
@@ -89,5 +89,6 @@
  (maintainers "Ambre Austen Suhamy <ambre@tarides.com>")
  (depends
   (ocaml
-   (>= 4.13.0))
-  yojson))
+   (>= 4.14))
+  (yojson
+   (>= 3.0.0))))
