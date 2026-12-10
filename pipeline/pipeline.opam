@@ -12,6 +12,7 @@ authors: [
   "Craig Ferguson <craig@tarides.com>"
   "Gargi Sharma <gargi@tarides.com>"
 ]
+license: "Apache-2.0"
 homepage: "https://github.com/ocurrent/current-bench"
 bug-reports: "https://github.com/ocurrent/current-bench/issues"
 depends: [
@@ -62,3 +63,6 @@ build: [
   ]
 ]
 dev-repo: "git+https://github.com/ocurrent/current-bench.git"
+# System dependencies fail to install on these platforms
+# (postgresql usually)
+available: [ os-distribution != "alpine" & os != "freebsd" & os != "macos" & os != "openbsd" ]
