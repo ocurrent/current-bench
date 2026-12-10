@@ -15,41 +15,37 @@ authors: [
 homepage: "https://github.com/ocurrent/current-bench"
 bug-reports: "https://github.com/ocurrent/current-bench/issues"
 depends: [
-  "ocaml" {>= "4.13.0"}
+  "ocaml" {>= "4.14"}
   "dune" {>= "3.7"}
   "bos"
   "capnp-rpc-unix"
   "cmdliner" {>= "1.1.0"}
-  "current" {>= "0.6.4"}
+  "current" {>= "0.7.5"}
   "current_ansi"
-  "current_docker" {>= "0.6.4"}
-  "current_git" {>= "0.6.4"}
-  "current_github" {>= "0.6.4"}
-  "current_incr" {>= "0.5"}
-  "current_ocluster" {>= "0.2.1"}
-  "current_rpc" {>= "0.6.4"}
-  "current_slack" {>= "0.6.4"}
-  "current_web" {>= "0.6.4"}
+  "current_docker" {>= "0.7.5"}
+  "current_git" {>= "0.7.5"}
+  "current_github" {>= "0.7.5"}
+  "current_incr" {>= "0.6"}
+  "current_ocluster" {>= "0.4.0"}
+  "current_rpc" {>= "0.7.5"}
+  "current_slack" {>= "0.7.5"}
+  "current_web" {>= "0.7.5"}
   "dockerfile" {>= "6.3.0"}
   "duration"
   "fpath"
   "logs"
-  "ocluster" {>= "0.2.1"}
+  "ocluster" {>= "0.4.0"}
   "omigrate"
   "postgresql"
   "ptime" {>= "0.8.1"}
   "rresult"
-  "timere" {>= "0.5.0"}
+  "timere" {>= "0.9.0"}
   "timere-parse"
+  "yojson" {>= "3.0.0"}
   "alcotest" {with-test}
   "alcotest-lwt" {with-test}
   "bisect_ppx" {with-test}
   "odoc" {with-doc}
-]
-pin-depends: [
-  # Using the changes in ocurrent/ocurrent/pull/421, remove the pin on next release (> 0.6.4)
-  # When modifying this pin, don't forget to also modify ../current-bench.opam.template
-  ["current_github.0.6.4" "git+https://github.com/ocurrent/ocurrent.git#32561e1f2b9cc387d098e0ee918cd6bd2ccd1d3b"]
 ]
 build: [
   ["dune" "subst"] {dev}

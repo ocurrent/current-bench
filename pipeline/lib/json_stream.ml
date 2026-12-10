@@ -93,7 +93,7 @@ module Save = struct
 
   let json_merge_lines (start, finish) json =
     Yojson.Safe.Util.combine json
-      (`Assoc [ ("lines", `Tuple [ `Int start; `Int finish ]) ])
+      (`Assoc [ ("lines", `List [ `Int start; `Int finish ]) ])
 
   let publish { config; conninfo; repository; serial_id; worker; docker_image }
       job worker_job_id () =

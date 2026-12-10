@@ -8,8 +8,8 @@ homepage: "https://github.com/ocurrent/current-bench"
 bug-reports: "https://github.com/ocurrent/current-bench/issues"
 depends: [
   "dune" {>= "3.7"}
-  "ocaml" {>= "4.13.0"}
-  "yojson"
+  "ocaml" {>= "4.14"}
+  "yojson" {>= "3.0.0"}
   "odoc" {with-doc}
 ]
 build: [

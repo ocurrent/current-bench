@@ -1,4 +1,4 @@
-FROM ocaml/opam:debian-11-ocaml-4.14@sha256:3d6a873d179f6a9899ab69180e8367f45b2bce275cc2915da32cdbfae3420e0f AS build
+FROM ocaml/opam:debian-13-ocaml-4.14@sha256:e18baac4bace4f2c6eeb1707b56dbc128c089f565cd6ccfb5d5c85fff4ce853b AS build
 
 RUN sudo apt-get update && \
     sudo apt-get install -qq -yy \
@@ -14,7 +14,9 @@ RUN sudo apt-get update && \
     graphviz \
     capnproto
 
-RUN cd ~/opam-repository && git fetch -q origin master && git reset --hard 0cc239352aa24b954c66ef5e9ea0d90ff214183b && opam update
+RUN sudo ln -f /usr/bin/opam-2.6 /usr/bin/opam && opam init --reinit -ni
+
+RUN cd ~/opam-repository && git fetch -q origin master && git reset --hard 08d943b95c22c7b9adc3cb42edda01021aaa7faa && opam update
 
 WORKDIR /mnt/project
 
@@ -27,7 +29,7 @@ RUN sudo chown opam .
 # Build the project.
 RUN opam exec -- dune build --profile=release ./cb_worker.exe
 
-FROM debian:bookworm-20230612-slim@sha256:d8f9d38c21495b04d1cca99805fbb383856e19794265684019bf193c3b7d67f9
+FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
 
 ARG TARGET_ARCH=amd64
 

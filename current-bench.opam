@@ -11,40 +11,40 @@ license: "Apache-2.0"
 homepage: "https://github.com/ocurrent/current-bench"
 bug-reports: "https://github.com/ocurrent/current-bench/issues"
 depends: [
-  "ocaml" {>= "4.13.0"}
+  "ocaml" {>= "4.14"}
   "dune" {>= "3.7"}
   "bechamel"
   "bos"
   "capnp-rpc-unix"
   "cmdliner" {>= "1.1.0"}
   "cohttp-lwt-unix"
-  "current" {>= "0.6.4"}
+  "current" {>= "0.7.5"}
   "current_ansi"
-  "current_docker" {>= "0.6.4"}
-  "current_git" {>= "0.6.4"}
-  "current_github" {>= "0.6.4"}
-  "current_incr" {>= "0.5"}
-  "current_ocluster" {>= "0.2.1"}
-  "current_rpc" {>= "0.6.4"}
-  "current_slack" {>= "0.6.4"}
-  "current_web" {>= "0.6.4"}
+  "current_docker" {>= "0.7.5"}
+  "current_git" {>= "0.7.5"}
+  "current_github" {>= "0.7.5"}
+  "current_incr" {>= "0.6"}
+  "current_ocluster" {>= "0.4.0"}
+  "current_rpc" {>= "0.7.5"}
+  "current_slack" {>= "0.7.5"}
+  "current_web" {>= "0.7.5"}
   "dockerfile" {>= "6.3.0"}
   "duration"
   "fpath"
   "logs"
   "mtime" {>= "2.0.0"}
-  "obuilder" {>= "0.5.1"}
-  "obuilder-spec" {>= "0.5.1"}
-  "ocluster-api" {>= "0.2.1"}
-  "ocluster-worker" {>= "0.2.1"}
+  "obuilder" {>= "0.7.0"}
+  "obuilder-spec" {>= "0.7.0"}
+  "ocluster-api" {>= "0.4.0"}
+  "ocluster-worker" {>= "0.4.0"}
   "omigrate"
   "postgresql"
   "prometheus-app" {>= "1.2"}
   "ptime"
   "rresult"
-  "timere" {>= "0.5.0"}
+  "timere" {>= "0.9.0"}
   "timere-parse"
-  "yojson" {!= "2.1.1"}
+  "yojson" {>= "3.0.0"}
   "alcotest" {with-test}
   "alcotest-lwt" {>= "1.0.0" & with-test}
   "conf-jq" {with-test}
@@ -65,12 +65,6 @@ build: [
   ]
 ]
 dev-repo: "git+https://github.com/ocurrent/current-bench.git"
-pin-depends: [
-  # Using the changes in ocurrent/ocurrent/pull/421, remove the pin on next release (> 0.6.4)
-  # When modifying this pin, don't forget to also modify pipeline/pipeline.opam
-  ["current_github.0.6.4" "git+https://github.com/ocurrent/ocurrent.git#32561e1f2b9cc387d098e0ee918cd6bd2ccd1d3b"]
-]
-
 # System dependencies fail to install on these platforms
 # (postgresql usually)
 available: [ os-distribution != "alpine" & os-distribution != "freebsd" ]
