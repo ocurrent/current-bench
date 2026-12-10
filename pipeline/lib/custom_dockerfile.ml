@@ -50,12 +50,42 @@ module Get_files = struct
 
   open Lwt.Infix
 
+  (* The path of current_git's local mirror holding [commit]. current_git
+     0.6.4 doesn't expose it, but includes it in the marshalled commit.
+     Replace with [Current_git.Commit.repo] once ocurrent >= 0.6.5. *)
+  let local_repo commit =
+    match Yojson.Safe.from_string (Current_git.Commit.marshal commit) with
+    | `Assoc fields -> (
+        match List.assoc_opt "repo" fields with
+        | Some (`String repo) -> Ok repo
+        | _ -> Error (`Msg "Commit has no local repository path"))
+    | _ -> Error (`Msg "Unexpected format for marshalled commit")
+    | exception Yojson.Json_error e -> Error (`Msg e)
+
+  (* List the top-level entries of [commit] straight from the local mirror.
+     [Current_git.with_checkout] would copy the mirror's whole .git (every
+     fetched PR, several GB) into /tmp, and that copy is leaked whenever the
+     pipeline dies while it exists. *)
   let build () job { Key.commit } =
-    Current.Job.start job ~level:Current.Level.Average >>= fun () ->
-    Current_git.with_checkout ~job commit @@ fun dir ->
-    let directory = Fpath.(to_string dir) in
-    Lwt_stream.to_list (Lwt_unix.files_of_directory directory) >>= fun ok ->
-    Lwt.return (Ok ok)
+    Current.Job.start job ~level:Current.Level.Harmless >>= fun () ->
+    match local_repo commit with
+    | Error _ as e -> Lwt.return e
+    | Ok repo ->
+        let cmd =
+          [|
+            "git";
+            "-C";
+            repo;
+            "ls-tree";
+            "-z";
+            "--name-only";
+            Current_git.Commit.hash commit;
+          |]
+        in
+        Current.Process.check_output ~cancellable:true ~job ("", cmd)
+        >|= Result.map (fun out ->
+                String.split_on_char '\000' out
+                |> List.filter (fun name -> name <> ""))
 
   let pp f key = Fmt.pf f "@[<v2>git file exists %a@]" Key.pp key
   let auto_cancel = true
