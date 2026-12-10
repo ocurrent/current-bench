@@ -52,6 +52,8 @@
   duration
   fpath
   logs
+  (lwt
+   (>= 5.7.0))
   (mtime
    (>= 2.0.0))
   (obuilder

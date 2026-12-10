@@ -1,4 +1,5 @@
-(executable
+(test
  (name example)
+ (package current-bench)
  (modules example)
  (libraries cobench))

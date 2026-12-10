@@ -1,5 +1,6 @@
 (test
  (name test)
+ (package pipeline)
  (libraries
   alcotest
   alcotest-lwt
