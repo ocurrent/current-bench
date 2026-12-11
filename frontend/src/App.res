@@ -110,7 +110,12 @@ module Benchmark = {
   }
 
   @react.component
-  let make = React.memo((~repoId, ~pullNumber, ~data: GetBenchmarks.t, ~lastCommit) => {
+  let make = React.memo((~repoId, ~pullNumber, ~pullBase, ~data: GetBenchmarks.t, ~lastCommit) => {
+    let baseName = switch pullBase {
+    | Some(pullBase) if pullBase != "" => pullBase
+    | _ => "main"
+    }
+
     let benchmarkDataByTestName = React.useMemo2(
       () =>
         data.benchmarks
@@ -120,15 +125,20 @@ module Benchmark = {
       (data.benchmarks, makeBenchmarkData),
     )
 
+    let comparisonBenchmarks = switch data.comparisonBenchmarks {
+    | [] => data.comparisonPullBenchmarks
+    | benchmarks => benchmarks
+    }
+
     let comparisonBenchmarkDataByTestName = React.useMemo3(
       () =>
-        data.comparisonBenchmarks
+        comparisonBenchmarks
         ->Belt.Array.reverse
         ->makeBenchmarkData
         ->AdjustMetricUnit.adjustComparisonData(benchmarkDataByTestName)
         ->BenchmarkDataHelpers.fillMissingValues
         ->BenchmarkDataHelpers.addMissingComparisonMetrics(benchmarkDataByTestName),
-      (data.benchmarks, data.comparisonBenchmarks, makeBenchmarkData),
+      (data.benchmarks, comparisonBenchmarks, makeBenchmarkData),
     )
 
     let graphsData = React.useMemo1(() => {
@@ -178,6 +188,7 @@ module Benchmark = {
         <BenchmarkTest
           repoId
           pullNumber
+          baseName
           key={testName}
           testName
           dataByMetricName
@@ -223,7 +234,7 @@ module BenchmarkView = {
     | PartialData(data, _) =>
       <Block sx=[Sx.px.xl2, Sx.py.xl2, Sx.w.full, Sx.minW.zero]>
         <CommitInfo repoId worker ?branch ?pullNumber benchmarks=data setLastCommit />
-        <Benchmark repoId pullNumber data lastCommit />
+        <Benchmark repoId pullNumber pullBase data lastCommit />
       </Block>
     }
   }

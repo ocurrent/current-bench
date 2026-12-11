@@ -123,10 +123,11 @@ let makeAnnotation = (x, series, repoId, pullNumber) => {
   }
 }
 
-let makeSubTitle = (row, description): LineGraph.elementOrString =>
+let makeSubTitle = (~baseName, row, description): LineGraph.elementOrString =>
   switch row.delta {
   | Some(delta) => {
-      let subTitleText = delta == 0.0 ? "Same as main" : deltaToString(delta) ++ " vs main"
+      let subTitleText =
+        delta == 0.0 ? "Same as " ++ baseName : deltaToString(delta) ++ " vs " ++ baseName
       switch (isFavourableDelta(row), delta == 0.0) {
       | (Some(val), false) =>
         let color = val ? Sx.green300 : Sx.red300
@@ -168,6 +169,7 @@ let getSeriesArrays = (data, comparison, metricName) => {
 let make = (
   ~repoId,
   ~pullNumber,
+  ~baseName,
   ~testName,
   ~comparison=Belt.Map.String.empty,
   ~dataByMetricName: BenchmarkData.byMetricName,
@@ -183,7 +185,7 @@ let make = (
         <tr className={Sx.make([Sx.h.xl2])}>
           <th> {React.string("Metric")} </th>
           <th> {React.string("Last PR value")} </th>
-          <th> {React.string("Last main value")} </th>
+          <th> {React.string("Last " ++ baseName ++ " value")} </th>
           <th> {React.string("Delta")} </th>
         </tr>
       </thead>
@@ -268,7 +270,7 @@ let make = (
       let subTitle: LineGraph.elementOrString = switch isOverlayed {
       | false =>
         let description = BeltHelpers.Array.lastExn(mergedMetadata).description
-        makeSubTitle(BeltHelpers.Array.lastExn(rows), description)
+        makeSubTitle(~baseName, BeltHelpers.Array.lastExn(rows), description)
       | true => String("")
       }
       let units = (mergedMetadata->BeltHelpers.Array.lastExn).units

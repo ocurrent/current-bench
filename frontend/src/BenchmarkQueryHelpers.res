@@ -51,6 +51,22 @@ query ($repoId: String!,
                order_by: [{run_at: desc}]) {
     ...BenchmarkMetrics
   }
+  # For a stacked PR, the base branch is usually only benchmarked as the
+  # head of another PR: use those results when the branch has none.
+  comparisonPullBenchmarks:
+    benchmarks(where: {_and: [{pull_number: {_is_null: false}},
+                              {pull_number: {_neq: $pullNumber}},
+                              {pull_head: {_eq: $pullBase}},
+                              {repo_id: {_eq: $repoId}},
+                              {worker: {_eq: $worker}},
+                              {docker_image: {_eq: $dockerImage}},
+                              {benchmark_name: {_eq: $benchmarkName}},
+                              {run_at: {_gte: $startDate}},
+                              {run_at: {_lt: $endDate}}]},
+               limit: $comparisonLimit,
+               order_by: [{run_at: desc}]) {
+    ...BenchmarkMetrics
+  }
 }
 `)
 

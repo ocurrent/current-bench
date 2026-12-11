@@ -12,6 +12,7 @@
       - branch
       - pull_number
       - pull_base
+      - pull_head
       - benchmark_name
       - test_name
       - test_index
