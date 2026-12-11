@@ -119,6 +119,7 @@ module BenchmarksMenu = {
   let make = (
     ~repoId,
     ~benchmarksMenuData: array<SidebarMenuData.t_benchmarksMenuData>,
+    ~selectedBranch=?,
     ~selectedPull=?,
     ~selectedPullBase=?,
     ~selectedBenchmarkName=?,
@@ -126,12 +127,19 @@ module BenchmarksMenu = {
   ) => {
     benchmarksMenuData
     ->Belt.Array.mapWithIndex((i, {benchmark_name: benchmarkName}) => {
-      let benchmarkRoute = switch (selectedPull, selectedPullBase) {
-      | (Some(pullNumber), Some(pullBase)) =>
+      let benchmarkRoute = switch (selectedPull, selectedPullBase, selectedBranch) {
+      | (Some(pullNumber), Some(pullBase), _) =>
         AppRouter.RepoPull({
           repoId: repoId,
           pullNumber: pullNumber,
           pullBase: pullBase,
+          benchmarkName: Some(benchmarkName),
+          worker: worker,
+        })
+      | (None, _, Some(branch)) =>
+        AppRouter.RepoBranch({
+          repoId: repoId,
+          branch: branch,
           benchmarkName: Some(benchmarkName),
           worker: worker,
         })
@@ -229,7 +237,14 @@ module BranchesMenu = {
 
 module SidebarMenu = {
   @react.component
-  let make = (~repoId, ~selectedBranch=?, ~selectedPull=?, ~selectedBenchmarkName=?, ~worker) => {
+  let make = (
+    ~repoId,
+    ~selectedBranch=?,
+    ~selectedPull=?,
+    ~selectedPullBase=?,
+    ~selectedBenchmarkName=?,
+    ~worker,
+  ) => {
     let ({ReScriptUrql.Hooks.response: response}, _) = {
       ReScriptUrql.Hooks.useQuery(
         ~query=module(SidebarMenuData),
@@ -253,7 +268,15 @@ module SidebarMenu = {
         | true =>
           <Column>
             <Text color=Sx.gray700 weight=#bold uppercase=true size=#sm> "Benchmarks" </Text>
-            <BenchmarksMenu repoId benchmarksMenuData ?selectedPull ?selectedBenchmarkName worker />
+            <BenchmarksMenu
+              repoId
+              benchmarksMenuData
+              ?selectedBranch
+              ?selectedPull
+              ?selectedPullBase
+              ?selectedBenchmarkName
+              worker
+            />
           </Column>
         | false => Rx.null
         }}
@@ -351,6 +374,7 @@ let make = (
   ~selectedBranch=?,
   ~selectedRepoId=?,
   ~selectedPull=?,
+  ~selectedPullBase=?,
   ~selectedBenchmarkName=?,
   ~onSelectRepoId,
 ): React.element => {
@@ -359,7 +383,9 @@ let make = (
   | Some(repoId) =>
     <>
       <Workers worker setWorker repoId selectedPull />
-      <SidebarMenu repoId ?selectedBranch ?selectedPull ?selectedBenchmarkName worker />
+      <SidebarMenu
+        repoId ?selectedBranch ?selectedPull ?selectedPullBase ?selectedBenchmarkName worker
+      />
     </>
   }
 
