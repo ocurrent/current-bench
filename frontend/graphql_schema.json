@@ -5758,6 +5758,18 @@
             "args": [],
             "isDeprecated": false,
             "deprecationReason": null,
+            "name": "pull_head",
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "description": null
+          },
+          {
+            "args": [],
+            "isDeprecated": false,
+            "deprecationReason": null,
             "name": "pull_number",
             "type": {
               "kind": "SCALAR",
@@ -6489,6 +6501,16 @@
             "description": null
           },
           {
+            "name": "pull_head",
+            "defaultValue": null,
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "String_comparison_exp",
+              "ofType": null
+            },
+            "description": null
+          },
+          {
             "name": "pull_number",
             "defaultValue": null,
             "type": {
@@ -6785,6 +6807,16 @@
             "description": null
           },
           {
+            "name": "pull_head",
+            "defaultValue": null,
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "description": null
+          },
+          {
             "name": "pull_number",
             "defaultValue": null,
             "type": {
@@ -6958,6 +6990,18 @@
             "args": [],
             "isDeprecated": false,
             "deprecationReason": null,
+            "name": "pull_head",
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "description": null
+          },
+          {
+            "args": [],
+            "isDeprecated": false,
+            "deprecationReason": null,
             "name": "pull_number",
             "type": {
               "kind": "SCALAR",
@@ -7106,6 +7150,16 @@
           },
           {
             "name": "pull_base",
+            "defaultValue": null,
+            "type": {
+              "kind": "ENUM",
+              "name": "order_by",
+              "ofType": null
+            },
+            "description": null
+          },
+          {
+            "name": "pull_head",
             "defaultValue": null,
             "type": {
               "kind": "ENUM",
@@ -7288,6 +7342,18 @@
             "args": [],
             "isDeprecated": false,
             "deprecationReason": null,
+            "name": "pull_head",
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "description": null
+          },
+          {
+            "args": [],
+            "isDeprecated": false,
+            "deprecationReason": null,
             "name": "pull_number",
             "type": {
               "kind": "SCALAR",
@@ -7436,6 +7502,16 @@
           },
           {
             "name": "pull_base",
+            "defaultValue": null,
+            "type": {
+              "kind": "ENUM",
+              "name": "order_by",
+              "ofType": null
+            },
+            "description": null
+          },
+          {
+            "name": "pull_head",
             "defaultValue": null,
             "type": {
               "kind": "ENUM",
@@ -7759,6 +7835,16 @@
             "description": null
           },
           {
+            "name": "pull_head",
+            "defaultValue": null,
+            "type": {
+              "kind": "ENUM",
+              "name": "order_by",
+              "ofType": null
+            },
+            "description": null
+          },
+          {
             "name": "pull_number",
             "defaultValue": null,
             "type": {
@@ -7926,6 +8012,12 @@
           {
             "isDeprecated": false,
             "deprecationReason": null,
+            "name": "pull_head",
+            "description": "column name"
+          },
+          {
+            "isDeprecated": false,
+            "deprecationReason": null,
             "name": "pull_number",
             "description": "column name"
           },
@@ -8049,6 +8141,16 @@
           },
           {
             "name": "pull_base",
+            "defaultValue": null,
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "description": null
+          },
+          {
+            "name": "pull_head",
             "defaultValue": null,
             "type": {
               "kind": "SCALAR",
@@ -8551,6 +8653,12 @@
             "isDeprecated": false,
             "deprecationReason": null,
             "name": "pull_base",
+            "description": "column name"
+          },
+          {
+            "isDeprecated": false,
+            "deprecationReason": null,
+            "name": "pull_head",
             "description": "column name"
           },
           {

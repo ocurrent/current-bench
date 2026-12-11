@@ -6,6 +6,7 @@ type t = {
   commit_message : string option;
   pull_number : int option;
   pull_base : string option;
+  pull_head : string option;
   branch : string option;
   github_head : Current_github.Api.Commit.t option;
   github_api : Current_github.Api.t option;
@@ -18,8 +19,8 @@ let default_src ?src commit =
   | None -> Current_git.fetch (Current.return commit)
   | Some src -> src
 
-let v ~owner ~name ?src ~commit ?commit_message ?pull_number ?pull_base ?branch
-    ?github_head ?github_api ?title ~labels () =
+let v ~owner ~name ?src ~commit ?commit_message ?pull_number ?pull_base
+    ?pull_head ?branch ?github_head ?github_api ?title ~labels () =
   {
     owner;
     name;
@@ -27,6 +28,7 @@ let v ~owner ~name ?src ~commit ?commit_message ?pull_number ?pull_base ?branch
     commit_message;
     pull_number;
     pull_base;
+    pull_head;
     branch;
     github_head;
     github_api;
@@ -43,6 +45,7 @@ let commit_message t = t.commit_message
 let commit_hash t = Current_git.Commit_id.hash t.commit
 let pull_number t = t.pull_number
 let pull_base t = t.pull_base
+let pull_head t = t.pull_head
 let title t = t.title
 let labels t = t.labels
 let branch t = t.branch

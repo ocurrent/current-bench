@@ -120,15 +120,20 @@ module Benchmark = {
       (data.benchmarks, makeBenchmarkData),
     )
 
+    let comparisonBenchmarks = switch data.comparisonBenchmarks {
+    | [] => data.comparisonPullBenchmarks
+    | benchmarks => benchmarks
+    }
+
     let comparisonBenchmarkDataByTestName = React.useMemo3(
       () =>
-        data.comparisonBenchmarks
+        comparisonBenchmarks
         ->Belt.Array.reverse
         ->makeBenchmarkData
         ->AdjustMetricUnit.adjustComparisonData(benchmarkDataByTestName)
         ->BenchmarkDataHelpers.fillMissingValues
         ->BenchmarkDataHelpers.addMissingComparisonMetrics(benchmarkDataByTestName),
-      (data.benchmarks, data.comparisonBenchmarks, makeBenchmarkData),
+      (data.benchmarks, comparisonBenchmarks, makeBenchmarkData),
     )
 
     let graphsData = React.useMemo1(() => {
