@@ -174,6 +174,23 @@ let github_repositories ~config repo =
   let default_branch = Github.Api.default_ref refs in
   let default_branch_name = Util.get_branch_name default_branch in
   let ref_map = Github.Api.all_refs refs in
+  (* The version of current_github we use does not tell us which branch a
+     PR comes from (newer ones do, as [branch_name]), so we look for a
+     branch of the repository with the same head commit. This lets the
+     frontend compare a stacked PR against the PR it is based on, whose
+     branch is usually not benchmarked by itself. *)
+  let branch_of_commit =
+    Github.Api.Ref_map.fold
+      (fun key head acc ->
+        match key with
+        | `Ref branch ->
+            let hash = Github.Api.Commit.hash head in
+            if List.mem_assoc hash acc
+            then acc
+            else (hash, Util.get_branch_name branch) :: acc
+        | `PR _ -> acc)
+      ref_map []
+  in
   let+ api, repo = repo in
   let repository =
     Repository.v ~name:repo.name ~owner:repo.owner ~github_api:api
@@ -200,9 +217,12 @@ let github_repositories ~config repo =
       (* Benchmark PRs if they have the right label, or no label has been set in
          the repo's configuration. *)
       | `PR pr ->
+          let pull_head =
+            List.assoc_opt (Github.Api.Commit.hash head) branch_of_commit
+          in
           let repository =
             repository ~title:pr.title ~pull_number:pr.id ~pull_base:pr.base
-              ~labels:pr.labels ()
+              ?pull_head ~labels:pr.labels ()
           in
           if List.exists
                (Config.must_benchmark_pull repository)
