@@ -1,22 +1,15 @@
-FROM ocaml/opam:debian-ocaml-4.14@sha256:3d6a873d179f6a9899ab69180e8367f45b2bce275cc2915da32cdbfae3420e0f AS build
-RUN sudo apt-get update && sudo apt-get install libc6-dev libev-dev capnproto m4 pkg-config libsqlite3-dev libgmp-dev libffi-dev -y --no-install-recommends
-RUN cd ~/opam-repository && git fetch -q origin master && git reset --hard 0cc239352aa24b954c66ef5e9ea0d90ff214183b && opam update
-RUN sudo ln -f /usr/bin/opam-2.1 /usr/bin/opam
-RUN opam install dune>=2.8 ppx_expect>=v0.14.1 prometheus ppx_sexp_conv dune-build-info lwt>=5.4.1 capnp-rpc-lwt>=1.2 capnp-rpc-net capnp-rpc-unix>=1.2 extunix>=0.3.2 logs conf-libev digestif>=0.8 fpath lwt-dllist prometheus-app=1.1 cohttp-lwt-unix sqlite3 psq mirage-crypto>=0.8.5 ppx_deriving ppx_deriving_yojson astring fmt>=0.8.9 cmdliner tar-unix>=2.0.0 yojson sexplib sha
-RUN mkdir src && cd src && git clone --recurse-submodules 'https://github.com/ocurrent/ocluster'
-WORKDIR src/ocluster
-RUN opam pin -yn obuilder/ --with-version=dev && opam pin -yn . --with-version=dev
-RUN opam install -y --deps-only ./ocluster.opam
-RUN opam exec -- dune build \
-  ./_build/install/default/bin/ocluster-scheduler \
-  ./_build/install/default/bin/ocluster-admin
+FROM ocaml/opam:debian-13-ocaml-4.14@sha256:e18baac4bace4f2c6eeb1707b56dbc128c089f565cd6ccfb5d5c85fff4ce853b AS build
+RUN sudo ln -f /usr/bin/opam-2.6 /usr/bin/opam && opam init --reinit -ni
+RUN cd ~/opam-repository && git fetch -q origin master && git reset --hard 08d943b95c22c7b9adc3cb42edda01021aaa7faa && opam update
+RUN opam install -y --depext-only ocluster.0.4.0
+RUN opam install -y ocluster.0.4.0
 
-FROM debian:bookworm-20230612-slim@sha256:d8f9d38c21495b04d1cca99805fbb383856e19794265684019bf193c3b7d67f9
-RUN apt-get update && apt-get install libev4 libsqlite3-0 -y --no-install-recommends
-RUN apt-get install ca-certificates -y  # https://github.com/mirage/ocaml-conduit/issues/388
+FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+RUN apt-get update && apt-get install libev4 libsqlite3-0 libgmp10 ca-certificates -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
 WORKDIR /var/lib/ocluster-scheduler
 ENTRYPOINT ["/usr/local/bin/ocluster-scheduler"]
 COPY --from=build \
-  /home/opam/src/ocluster/_build/install/default/bin/ocluster-scheduler \
-  /home/opam/src/ocluster/_build/install/default/bin/ocluster-admin \
+  /home/opam/.opam/4.14/bin/ocluster-scheduler \
+  /home/opam/.opam/4.14/bin/ocluster-admin \
   /usr/local/bin/

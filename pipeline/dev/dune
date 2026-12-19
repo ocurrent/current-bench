@@ -1,5 +1,6 @@
 (executable
  (name jwt)
+ (optional)
  (libraries
   base64
   cstruct

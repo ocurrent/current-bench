@@ -19,7 +19,7 @@ end
 
 val v :
   config:Config.t ->
-  server:Conduit_lwt_unix.server ->
+  server:Current_web.t ->
   sources:Source.t list ->
   string ->
   unit ->

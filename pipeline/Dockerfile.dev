@@ -1,4 +1,4 @@
-FROM ocaml/opam:debian-11-ocaml-4.14@sha256:3d6a873d179f6a9899ab69180e8367f45b2bce275cc2915da32cdbfae3420e0f AS build
+FROM ocaml/opam:debian-13-ocaml-4.14@sha256:e18baac4bace4f2c6eeb1707b56dbc128c089f565cd6ccfb5d5c85fff4ce853b AS build
 
 RUN sudo apt-get update && \
     sudo apt-get install -qq -yy \
@@ -14,7 +14,9 @@ RUN sudo apt-get update && \
     graphviz \
     capnproto
 
-RUN cd ~/opam-repository && git fetch -q origin master && git reset --hard 14481bdb624a183382442546bcc0525ba8b1b523 && opam update
+RUN sudo ln -f /usr/bin/opam-2.6 /usr/bin/opam && opam init --reinit -ni
+
+RUN cd ~/opam-repository && git fetch -q origin master && git reset --hard 08d943b95c22c7b9adc3cb42edda01021aaa7faa && opam update
 
 WORKDIR /mnt/project
 
