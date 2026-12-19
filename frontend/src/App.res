@@ -321,6 +321,7 @@ module RepoView = {
           selectedBranch=?branch
           selectedRepoId=?repoId
           selectedPull=?pullNumber
+          selectedPullBase=?pullBase
           selectedBenchmarkName=?benchmarkName
           onSelectRepoId
         />
